@@ -52,4 +52,4 @@
 
 - MetaDrive：基础 headless 栈已满足；第 12 周应以真实交叉口/环岛场景脚本、批量指标和失败案例为下一成果，不能只重复 smoke。
 - ROS 2：基础容器运行时已满足；下一步是把仿真状态接到话题，并产出 rosbag。
-- CARLA + ScenarioRunner：需要匹配版本的 CARLA Server、Python API、地图资源和 ScenarioRunner；完成后才可以把 openscenario/AEB_FollowLead.xosc 写为“已执行”。
+- CARLA + ScenarioRunner：需要匹配版本的 CARLA Server、Python API、地图资源和 ScenarioRunner。当前对 `docker.1ms.run/carlasim/carla:0.9.16` 的版本固定拉取已多次无进度，且官方 S3 Linux 包端点未提供可下载对象；因此转为不阻塞主线的增强项。拿到可用网络或远程 GPU Server 后，才可以把 openscenario/AEB_FollowLead.xosc 写为“已执行”。
