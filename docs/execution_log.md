@@ -21,7 +21,7 @@
 | P2 SUMO | sumo -c aeb_straight.sumocfg --tripinfo-output ...（以临时库路径运行） | 退出码 0，生成 tripinfo 与 summary | sumo/、artifacts/sumo_aeb/ |
 | P3 批量执行 | python -m ad_sim_test_lab.suite --suite scenarios/aeb_toy_matrix.yaml | 81 例，78 PASS、3 FAIL、96.30% | reports/generated/aeb_toy_matrix_v1.* |
 | P5 OpenSCENARIO | python -m ad_sim_test_lab.xosc_check openscenario/AEB_FollowLead.xosc | 结构检查通过；Ego、Lead 均存在 | openscenario/ |
-| P6 MetaDrive | `metadrive-py311-shared/bin/python` 创建 `MetaDriveEnv(use_render=False)`，再 reset + step | 完成；返回 reward、cost、crash、terminated、truncated | 终端输出、docs/environment_and_install_locations.md |
+| P6 MetaDrive | `metadrive_headless_smoke.py --steps 50` 创建环境、reset + 50 step | PASS；无碰撞、最大 cost=0、总 reward=7.1385 | scripts/metadrive_headless_smoke.py、artifacts/metadrive_headless_smoke.json |
 | P7 ROS 2 | Docker ROS Humble 中运行 `ros2_smoke.py` | 完成；同节点发布并接收 `ros2_smoke_ok` | `/home/hry/CLRerNet/ros2-lab/` |
 | 回归检查 | .venv/bin/python -m pytest -q | 8 passed | 终端输出及 tests/ |
 
@@ -45,14 +45,8 @@
 
 ## MetaDrive 可复现命令
 
-    /home/hry/CLRerNet/.runtime_envs/metadrive-py311-shared/bin/python - <<'PY'
-    from metadrive import MetaDriveEnv
-    env = MetaDriveEnv({"use_render": False, "num_scenarios": 1, "start_seed": 0, "log_level": 50})
-    env.reset(seed=0)
-    _, reward, terminated, truncated, info = env.step([0.0, 0.0])
-    env.close()
-    print(reward, info["cost"], info["crash"], terminated, truncated)
-    PY
+    /home/hry/CLRerNet/.runtime_envs/metadrive-py311-shared/bin/python scripts/metadrive_headless_smoke.py \
+      --steps 50 --seed 0 --output artifacts/metadrive_headless_smoke.json
 
 ## 后续外部环境门槛
 
