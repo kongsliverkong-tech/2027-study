@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <vType id="passenger" accel="2.6" decel="4.5" length="4.5" minGap="2.5" maxSpeed="20.0"/>
+    <route id="straight" edges="e0"/>
+    <vehicle id="lead" type="passenger" route="straight" depart="0.0" departSpeed="20.0"/>
+    <vehicle id="ego" type="passenger" route="straight" depart="2.0" departSpeed="20.0"/>
+    <flow id="background" type="passenger" route="straight" begin="5.0" end="30.0" period="4.0" departSpeed="max"/>
+</routes>

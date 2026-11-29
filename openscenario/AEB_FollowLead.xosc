@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSCENARIO>
+  <FileHeader revMajor="1" revMinor="1" date="2026-11-29T13:20:00" description="AEB follow-leading-vehicle learning scenario" author="2027-study"/>
+  <ParameterDeclarations>
+    <ParameterDeclaration name="LeadStartX" parameterType="double" value="35.0"/>
+    <ParameterDeclaration name="LeadBrakeMps2" parameterType="double" value="-5.0"/>
+    <ParameterDeclaration name="TriggerDistanceM" parameterType="double" value="18.0"/>
+  </ParameterDeclarations>
+  <CatalogLocations/>
+  <RoadNetwork><LogicFile filepath="Town01.xodr"/></RoadNetwork>
+  <Entities>
+    <ScenarioObject name="Ego">
+      <Vehicle name="EgoVehicle" vehicleCategory="car"><ParameterDeclarations/><BoundingBox><Center x="1.5" y="0" z="0.9"/><Dimensions width="1.8" length="4.5" height="1.5"/></BoundingBox><Performance maxSpeed="55" maxAcceleration="8" maxDeceleration="10"/><Axles><FrontAxle maxSteering="0.5" wheelDiameter="0.6" trackWidth="1.6" positionX="3.0" positionZ="0.3"/><RearAxle maxSteering="0" wheelDiameter="0.6" trackWidth="1.6" positionX="0" positionZ="0.3"/></Axles><Properties/></Vehicle>
+    </ScenarioObject>
+    <ScenarioObject name="Lead">
+      <Vehicle name="LeadVehicle" vehicleCategory="car"><ParameterDeclarations/><BoundingBox><Center x="1.5" y="0" z="0.9"/><Dimensions width="1.8" length="4.5" height="1.5"/></BoundingBox><Performance maxSpeed="55" maxAcceleration="8" maxDeceleration="10"/><Axles><FrontAxle maxSteering="0.5" wheelDiameter="0.6" trackWidth="1.6" positionX="3.0" positionZ="0.3"/><RearAxle maxSteering="0" wheelDiameter="0.6" trackWidth="1.6" positionX="0" positionZ="0.3"/></Axles><Properties/></Vehicle>
+    </ScenarioObject>
+  </Entities>
+  <Storyboard>
+    <Init><Actions>
+      <Private entityRef="Ego"><PrivateAction><TeleportAction><Position><WorldPosition x="0" y="0" z="0" h="0"/></Position></TeleportAction></PrivateAction><PrivateAction><LongitudinalAction><SpeedAction><SpeedActionDynamics dynamicsShape="step" value="0.1" dynamicsDimension="time"/><SpeedActionTarget><AbsoluteTargetSpeed value="20"/></SpeedActionTarget></SpeedAction></LongitudinalAction></PrivateAction></Private>
+      <Private entityRef="Lead"><PrivateAction><TeleportAction><Position><WorldPosition x="" y="0" z="0" h="0"/></Position></TeleportAction></PrivateAction><PrivateAction><LongitudinalAction><SpeedAction><SpeedActionDynamics dynamicsShape="step" value="0.1" dynamicsDimension="time"/><SpeedActionTarget><AbsoluteTargetSpeed value="20"/></SpeedActionTarget></SpeedAction></LongitudinalAction></PrivateAction></Private>
+    </Actions></Init>
+    <Story name="AEBStory"><Act name="LeadBrakeAct">
+      <ManeuverGroup name="LeadManeuverGroup" maximumExecutionCount="1"><Actors selectTriggeringEntities="false"><EntityRef entityRef="Lead"/></Actors><Maneuver name="LeadBrakeManeuver"><Event name="LeadHardBrake" priority="overwrite"><Action name="BrakeAction"><PrivateAction><LongitudinalAction><SpeedAction><SpeedActionDynamics dynamicsShape="linear" value="2.0" dynamicsDimension="time"/><SpeedActionTarget><AbsoluteTargetSpeed value="0"/></SpeedActionTarget></SpeedAction></LongitudinalAction></PrivateAction></Action><StartTrigger><ConditionGroup><Condition name="LeadBrakeAtTwoSeconds" delay="0" conditionEdge="rising"><ByValueCondition><SimulationTimeCondition value="2.0" rule="greaterThan"/></ByValueCondition></Condition></ConditionGroup></StartTrigger></Event></Maneuver></ManeuverGroup>
+      <StartTrigger><ConditionGroup><Condition name="StartImmediately" delay="0" conditionEdge="rising"><ByValueCondition><SimulationTimeCondition value="0" rule="greaterThan"/></ByValueCondition></Condition></ConditionGroup></StartTrigger>
+      <StopTrigger><ConditionGroup><Condition name="StopAtTenSeconds" delay="0" conditionEdge="rising"><ByValueCondition><SimulationTimeCondition value="10" rule="greaterThan"/></ByValueCondition></Condition></ConditionGroup></StopTrigger>
+    </Act></Story>
+    <StopTrigger><ConditionGroup><Condition name="EndAtTenSeconds" delay="0" conditionEdge="rising"><ByValueCondition><SimulationTimeCondition value="10" rule="greaterThan"/></ByValueCondition></Condition></ConditionGroup></StopTrigger>
+  </Storyboard>
+</OpenSCENARIO>

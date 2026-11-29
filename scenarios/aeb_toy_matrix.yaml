@@ -1,0 +1,8 @@
+suite_id: aeb_toy_matrix_v1
+description: AEB 跟车参数矩阵；用于学习批量执行、覆盖率和失败归因。
+base_scenario: scenarios/aeb_safe.yaml
+grid:
+  ego.initial_speed_mps: [10.0, 15.0, 20.0]
+  lead.initial_position_m: [22.5, 33.5, 43.5]
+  lead.brake_decel_mps2: [3.0, 5.0, 7.0]
+  ego.response_delay_s: [0.1, 0.3, 0.5]

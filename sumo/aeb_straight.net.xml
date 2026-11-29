@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<net version="1.9">
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,500.00,0.00" origBoundary="0.00,0.00,500.00,0.00" projParameter="!"/>
+    <edge id="e0" from="n0" to="n1" priority="1"><lane id="e0_0" index="0" speed="20.00" length="500.00" shape="0.00,0.00 500.00,0.00"/></edge>
+    <junction id="n0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,0.00"/>
+    <junction id="n1" type="dead_end" x="500.00" y="0.00" incLanes="e0_0" intLanes="" shape="500.00,0.00 500.00,0.00"/>
+</net>

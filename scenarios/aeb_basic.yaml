@@ -1,0 +1,24 @@
+case_id: aeb_basic_v20_gap22_decel5_delay03
+description: 教学用两车同车道前车急刹场景
+seed: 42
+simulation:
+  dt_s: 0.05
+  duration_s: 8.0
+ego:
+  initial_speed_mps: 20.0
+  initial_position_m: 0.0
+  vehicle_length_m: 4.5
+  response_delay_s: 0.3
+  max_brake_mps2: 8.0
+  aeb_ttc_trigger_s: 2.2
+lead:
+  initial_speed_mps: 20.0
+  initial_position_m: 26.5
+  vehicle_length_m: 4.5
+  brake_start_s: 1.0
+  brake_decel_mps2: 5.0
+oracle:
+  collision_forbidden: true
+  minimum_gap_m: 1.0
+  minimum_ttc_s: 0.35
+  max_abs_ego_accel_mps2: 8.2

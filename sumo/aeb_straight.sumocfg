@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration><input><net-file value="aeb_straight.net.xml"/><route-files value="aeb_straight.rou.xml"/></input><time><begin value="0"/><end value="40"/></time><report><no-step-log value="true"/><duration-log.disable value="true"/></report></configuration>
