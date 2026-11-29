@@ -1,32 +1,21 @@
-# 20 周学习计划的执行映射
+# 20 周执行映射（摘要）
 
-这份表把原学习计划拆成可交付步骤。状态严格区分：已验证表示本机真的跑过；可跟做表示资产和命令已准备但缺外部运行时；未开始表示不能诚实地提前打勾。
+详细、唯一有效的执行计划见 [20_week_reproducible_execution_plan.md](20_week_reproducible_execution_plan.md)。该计划以本机已验证的 SUMO + MetaDrive + ROS 2 为主线，每周给出固定命令、产物、通过条件和失败处理；CARLA 是不阻塞主线的增强项。
 
-| 周次 | 练习与目标 | 要提交的成果 | 当前状态 |
-|---:|---|---|---|
-| 1 | 建立 venv、仓库、pytest | 可运行环境与 README | 已验证 |
-| 2 | 读懂一维跟车状态量 | model.py、模型单测 | 已验证 |
-| 3 | 定义碰撞、间距、TTC 指标 | metrics.py、oracle.py | 已验证 |
-| 4 | 用 YAML 定义失败/安全对照 | 两个场景与工件 | 已验证 |
-| 5 | 写 AEB 测试规格 | docs/aeb_test_spec.md | 已验证 |
-| 6 | 运行 SUMO 路网和背景流 | sumo/、tripinfo | 已验证 |
-| 7 | 用 Python 批量组合参数 | 81 例 CSV/JSON/Markdown | 已验证 |
-| 8 | 分析失败 case 并写复现步骤 | 3 个失败 case 分析笔记 | 待学习者完成 |
-| 9 | 学习 OpenSCENARIO 实体和触发条件 | AEB_FollowLead.xosc | 已验证为结构检查 |
-| 10 | CARLA/ScenarioRunner 可选分支：有可用镜像或远程 GPU 时执行 xosc；否则记录 xosc 静态判定边界 | ScenarioRunner 日志/判定，或静态检查局限说明 | 不阻塞主线：当前镜像链路无进度，保留为增强项 |
-| 11 | 安装并验证 MetaDrive | headless reset/step 日志及安装位置 | 已验证：官方 0.4.3 源码、assets、Panda3D 均已安装；真实环境已完成 reset + step |
-| 12 | 在 MetaDrive 设计交叉口或环岛场景 | 场景脚本与指标 | 可开始，依赖已解除 |
-| 13 | 学习 SUMO TraCI | Python 运行时控制脚本 | 未开始 |
-| 14 | 给 SUMO 加密集背景流 | 不同流量配置与结果图 | 未开始 |
-| 15 | 安装 ROS 2 基础运行时 | ros2/rclpy 自检记录 | 已验证，Docker 隔离环境 |
-| 16 | 接入仿真状态为 ROS 话题 | 发布订阅节点、rosbag | 部分完成：通用发布订阅已验证，尚未接入仿真状态或 rosbag |
-| 17 | 设计回归测试集 | 固定场景集和门槛 | 已有雏形，待扩展 |
-| 18 | 做失败归因和缺陷单 | 失败分类、复现命令、结论 | 待完成 |
-| 19 | 形成测试报告与作品集 README | 报告、架构图、复现说明 | 本次已形成基础版 |
-| 20 | 主线验收与面试演练 | SUMO + MetaDrive + ROS 2 演示、问答、最终报告 | 未开始；不以 CARLA 为前置条件 |
+| 阶段 | 周次 | 当前状态 | 验收产物 |
+|---|---|---|---|
+| AEB 基础闭环 | 1–7 | 已验证，可重复 | 单测、失败/安全对照、SUMO XML、81 例矩阵 |
+| 失败与场景表达 | 8–10 | 第 8 周待做；第 9 周已静态验证；第 10 周可选 | 三个失败分析、xosc 边界说明 |
+| MetaDrive 主线 | 11–12 | 第 11 周已验证；第 12 周待做 | headless JSON、交叉口三种子结果 |
+| SUMO 运行时控制 | 13–14 | 已验证 TraCI 环境，练习待做 | TraCI CSV、三档密度报告 |
+| ROS 2 证据链 | 15–16 | 第 15 周已验证；第 16 周待做 | pub/sub、rosbag |
+| 工程化交付 | 17–20 | 待做 | 回归脚本、缺陷单、报告、验收表 |
 
-## 推荐跟做节奏
+## 固定起点
 
-每周只做四件事：读本周对应文件；完整运行命令；保留失败产物；写一页结论。未拿到可复现产物前，不进入下一周。这样作品集会由证据驱动，而不是只累积“看过教程”的描述。
+```bash
+cd /home/hry/CLRerNet/2027-study
+bash scripts/verify_runtime.sh
+```
 
-本次已经替你跑通了第 1 至 7 周的核心可本地验证链路、第 9 周的静态检查、第 11 周的 MetaDrive headless 仿真，以及第 15 周的 ROS 2 基础运行时。主线验收现在定义为 SUMO + MetaDrive + ROS 2，不以 CARLA 为阻塞前置；第 10 周为可选增强分支。第 8、12 至 14、16 至 20 周仍需要按真实工具、数据和个人分析来完成，不能由一次压缩执行替代。
+只有出现 `RUNTIME_PREFLIGHT_PASSED` 才进入本周任务。预检脚本和运行时路径见 `scripts/runtime_env.sh`、`docs/environment_and_install_locations.md`。
