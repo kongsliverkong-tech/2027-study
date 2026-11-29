@@ -1,13 +1,13 @@
 # 端到端执行日志
 
-本日志是 2026-11-29 在本机完成的压缩验证记录。它不是把数小时说成二十周学习，也不把未运行的 ROS 2、CARLA 或 MetaDrive 写成已完成。
+本日志记录 2026-11-29 在本机完成的压缩验证。它严格区分已真实运行的 AEB、SUMO、MetaDrive 和 ROS 2 基础验证，与尚未完成的交叉口批量、TraCI 控制、rosbag、CARLA 和最终作品集；不能把一次压缩验证写成二十周已经完成。
 
 ## 环境
 
 - 工作副本：/home/hry/CLRerNet/2027-study
 - Python：/home/hry/CLRerNet/2027-study/.venv/bin/python（3.14）
 - 项目依赖：PyYAML、pytest；安装位置仅在上述虚拟环境。
-- SUMO 1.12.0：从 Ubuntu 包临时解包到 /tmp/sumo-local-20261129；依赖临时解包到 /tmp/sumo-deps-20261129。这不是系统安装，重启或清理 tmp 后需按本日志重建。
+- SUMO 1.12.0：已迁入 `/home/hry/CLRerNet/.runtime_envs/sumo-1.12.0`；运行依赖在 `/home/hry/CLRerNet/.runtime_envs/sumo-1.12.0-deps`。不是系统安装，但不再依赖 `/tmp`。
 - MetaDrive：已在 `/home/hry/CLRerNet/.runtime_envs/metadrive-py311-shared` 完成官方 `0.4.3` 源码 editable 安装。源码与官方 assets 迁入 `/home/hry/CLRerNet/.runtime_envs/metadrive-src-0.4.3`；真实无渲染环境已经完成 reset 和 step。
 - ROS 2 / rclpy：已在 Docker 隔离镜像中验证。CARLA 仍未形成可运行镜像，不能宣称已执行。
 
@@ -18,7 +18,7 @@
 | P0 基础单测 | .venv/bin/python -m pytest -q | 首轮 6 passed；最终 8 passed | tests/ |
 | P0 失败基线 | python -m ad_sim_test_lab.runner --scenario scenarios/aeb_basic.yaml --output artifacts/aeb_basic | FAIL，碰撞、间距、TTC 均触发 | artifacts/aeb_basic/ |
 | P0 安全对照 | python -m ad_sim_test_lab.runner --scenario scenarios/aeb_safe.yaml --output artifacts/aeb_safe | PASS | artifacts/aeb_safe/ |
-| P2 SUMO | sumo -c aeb_straight.sumocfg --tripinfo-output ...（以临时库路径运行） | 退出码 0，生成 tripinfo 与 summary | sumo/、artifacts/sumo_aeb/ |
+| P2 SUMO | `source scripts/runtime_env.sh` 后执行 `sumo -c aeb_straight.sumocfg --tripinfo-output ...` | 退出码 0，生成 tripinfo 与 summary | sumo/、artifacts/sumo_aeb/ |
 | P3 批量执行 | python -m ad_sim_test_lab.suite --suite scenarios/aeb_toy_matrix.yaml | 81 例，78 PASS、3 FAIL、96.30% | reports/generated/aeb_toy_matrix_v1.* |
 | P5 OpenSCENARIO | python -m ad_sim_test_lab.xosc_check openscenario/AEB_FollowLead.xosc | 结构检查通过；Ego、Lead 均存在 | openscenario/ |
 | P6 MetaDrive | `metadrive_headless_smoke.py --steps 50` 创建环境、reset + 50 step | PASS；无碰撞、最大 cost=0、总 reward=7.1385 | scripts/metadrive_headless_smoke.py、artifacts/metadrive_headless_smoke.json |
@@ -37,11 +37,12 @@
 
 在仓库根目录执行：
 
+    source scripts/runtime_env.sh
     mkdir -p artifacts/sumo_aeb
     cd sumo
-    LD_LIBRARY_PATH=/tmp/sumo-deps-20261129/usr/lib/x86_64-linux-gnu /tmp/sumo-local-20261129/usr/bin/sumo -c aeb_straight.sumocfg --tripinfo-output ../artifacts/sumo_aeb/tripinfo.xml --summary-output ../artifacts/sumo_aeb/summary.xml
+    sumo -c aeb_straight.sumocfg --tripinfo-output ../artifacts/sumo_aeb/tripinfo.xml --summary-output ../artifacts/sumo_aeb/summary.xml
 
-若使用系统安装 SUMO，去掉 LD_LIBRARY_PATH 和绝对二进制路径即可。
+`runtime_env.sh` 固定了持久 SUMO 二进制、动态库和 TraCI Python 路径；不要再使用 `/tmp` 中的旧路径。
 
 ## MetaDrive 可复现命令
 
